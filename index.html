@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chúc mừng 20/10 - K31 Tin Mất Gốc</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #ffffff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .welcome-slide {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        cursor: pointer;
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .welcome-slide.hidden {
+        opacity: 0;
+        transform: scale(0.95);
+        pointer-events: none;
+      }
+
+      .welcome-content {
+        text-align: center;
+        padding: 2rem;
+        animation: fadeInUp 1.2s ease;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .welcome-title {
+        font-size: 4.5rem;
+        font-weight: 900;
+        background: linear-gradient(
+          135deg,
+          #ff6b9d 0%,
+          #c44569 25%,
+          #f8b500 50%,
+          #ff1493 75%,
+          #ff6b9d 100%
+        );
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 4s ease-in-out infinite;
+        margin-bottom: 3rem;
+        letter-spacing: 3px;
+        filter: drop-shadow(0 4px 15px rgba(255, 107, 157, 0.3));
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .welcome-subtitle {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #2c3e50;
+        letter-spacing: 5px;
+        margin-top: 2rem;
+        animation: fadeInUp 1.5s ease;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .click-indicator {
+        position: absolute;
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        animation: bounce 2s infinite;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        40% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+        60% {
+          transform: translateX(-50%) translateY(-5px);
+        }
+      }
+
+      .decorative-circles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 157, 0.1),
+          rgba(196, 69, 105, 0.1)
+        );
+        animation: float 15s infinite ease-in-out;
+      }
+
+      .circle:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: -150px;
+        left: -150px;
+        animation-delay: 0s;
+      }
+
+      .circle:nth-child(2) {
+        width: 200px;
+        height: 200px;
+        top: 50%;
+        right: -100px;
+        animation-delay: 2s;
+      }
+
+      .circle:nth-child(3) {
+        width: 250px;
+        height: 250px;
+        bottom: -125px;
+        left: 30%;
+        animation-delay: 4s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(20px, 20px) scale(1.1);
+        }
+      }
+
+      .profile-page {
+        display: none;
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c4 100%);
+        padding: 2rem;
+      }
+
+      .profile-page.visible {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      body.dark {
+        background: linear-gradient(135deg, #2c2416 0%, #1a1610 100%);
+      }
+
+      body.dark .profile-page {
+        background: linear-gradient(135deg, #2c2416 0%, #1a1610 100%);
+      }
+
+      .stack-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        height: 600px;
+        perspective: 1500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 100px;
+        margin-bottom: 100px;
+      }
+
+      .carousel-3d {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .profile-card {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 350px;
+        background: #fff;
+        border-radius: 30px;
+        padding: 2.5rem;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 4px solid rgba(139, 97, 65, 0.3);
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+      }
+
+      body.dark .profile-card {
+        background: #2a2520;
+        border-color: rgba(200, 150, 100, 0.3);
+      }
+
+      .profile-card:hover {
+        z-index: 100 !important;
+        box-shadow: 0 25px 60px rgba(139, 97, 65, 0.35) !important;
+      }
+
+      .profile-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 20px;
+        margin: 0 auto 1.5rem;
+        overflow: hidden;
+        position: relative;
+        border: 4px solid rgba(139, 97, 65, 0.3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      body.dark .profile-image {
+        border-color: rgba(200, 150, 100, 0.3);
+      }
+
+      .profile-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .profile-card:hover .profile-image img {
+        transform: scale(1.1);
+      }
+
+      .profile-name {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #5a3e2b;
+        margin-bottom: 0.8rem;
+        letter-spacing: 0.5px;
+      }
+
+      body.dark .profile-name {
+        color: #d4b896;
+      }
+
+      .profile-role {
+        font-size: 1.2rem;
+        color: #8b6141;
+        margin-bottom: 1.2rem;
+        padding: 0.8rem 1.5rem;
+        background: rgba(139, 97, 65, 0.1);
+        border: 2px solid rgba(139, 97, 65, 0.3);
+        border-radius: 20px;
+        font-weight: 700;
+        display: inline-block;
+      }
+
+      body.dark .profile-role {
+        color: #d4b896;
+        background: rgba(200, 150, 100, 0.1);
+        border-color: rgba(200, 150, 100, 0.3);
+      }
+
+      .profile-description {
+        color: #6b5446;
+        line-height: 1.6;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      body.dark .profile-description {
+        color: #a89580;
+      }
+
+      .controls {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 1rem;
+        z-index: 100;
+      }
+
+      .control-btn {
+        background: #fff;
+        border: 3px solid rgba(139, 97, 65, 0.3);
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        color: #8b6141;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      body.dark .control-btn {
+        background: #2a2520;
+        border-color: rgba(200, 150, 100, 0.3);
+        color: #d4b896;
+      }
+
+      .control-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 15px 40px rgba(139, 97, 65, 0.3);
+      }
+
+      .control-btn:active {
+        transform: scale(0.95);
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal.show {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 30px;
+        padding: 3rem;
+        max-width: 500px;
+        width: 90%;
+        max-height: 85vh;
+        overflow-y: auto;
+        text-align: center;
+        border: 3px solid rgba(139, 97, 65, 0.3);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+      }
+
+      .modal-content::-webkit-scrollbar {
+        display: none; /* Chrome, Safari and Opera */
+      }
+
+      body.dark .modal-content {
+        background: rgba(42, 37, 32, 0.95);
+        border-color: rgba(200, 150, 100, 0.3);
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(-50px) scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      .close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 2rem;
+        color: #636e72;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .close:hover {
+        color: #8b6141;
+      }
+
+      body.dark .close {
+        color: #a89580;
+      }
+
+      body.dark .close:hover {
+        color: #d4b896;
+      }
+
+      .modal-image {
+        width: 180px;
+        height: 180px;
+        border-radius: 20px;
+        margin: 0 auto 1.5rem;
+        border: 4px solid #8b6141;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        animation: slideInImage 0.5s ease forwards;
+      }
+
+      @keyframes slideInImage {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      body.dark .modal-image {
+        border-color: #d4b896;
+      }
+
+      .modal-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .modal-name {
+        font-size: 2.2rem;
+        font-weight: bold;
+        color: #5a3e2b;
+        margin-bottom: 1rem;
+        opacity: 0;
+        animation: slideInText 0.6s ease 0.1s forwards;
+      }
+
+      @keyframes slideInText {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      body.dark .modal-name {
+        color: #d4b896;
+      }
+
+      .modal-role {
+        font-size: 1.4rem;
+        color: #8b6141;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+        padding: 0.8rem 1.5rem;
+        background: rgba(139, 97, 65, 0.1);
+        border: 2px solid rgba(139, 97, 65, 0.3);
+        border-radius: 20px;
+        display: inline-block;
+        opacity: 0;
+        animation: slideInText 0.6s ease 0.2s forwards;
+      }
+
+      body.dark .modal-role {
+        color: #d4b896;
+        background: rgba(200, 150, 100, 0.1);
+        border-color: rgba(200, 150, 100, 0.3);
+      }
+
+      .modal-info {
+        color: #6b5446;
+        line-height: 1.8;
+        font-size: 1.1rem;
+        text-align: left;
+        opacity: 0;
+        animation: slideInInfo 0.7s ease 0.3s forwards;
+      }
+
+      @keyframes slideInInfo {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      body.dark .modal-info {
+        color: #a89580;
+      }
+
+      .modal-info p {
+        margin-bottom: 1rem;
+      }
+
+      .modal-info p:last-child {
+        margin-bottom: 0;
+      }
+
+      .modal-info strong {
+        color: #8b6141;
+        font-weight: 700;
+      }
+
+      body.dark .modal-info strong {
+        color: #d4b896;
+      }
+
+      .profile-card.clicked {
+        border-color: #8b6141 !important;
+        background: rgba(139, 97, 65, 0.15) !important;
+      }
+
+      body.dark .profile-card.clicked {
+        border-color: #d4b896 !important;
+        background: rgba(200, 150, 100, 0.15) !important;
+      }
+
+      .header-title {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 200;
+        text-align: center;
+        width: 100%;
+        padding: 0 20px;
+      }
+
+      .celebration-title {
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(
+          135deg,
+          #ff6b9d 0%,
+          #c44569 25%,
+          #f8b500 50%,
+          #6c5ce7 75%,
+          #ff1493 100%
+        );
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 4s ease-in-out infinite;
+        text-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+        margin: 0;
+        filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.15));
+        letter-spacing: 2px;
+      }
+
+      .footer-title {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 200;
+        text-align: center;
+        width: 100%;
+        padding: 0 20px;
+      }
+
+      .class-name {
+        font-size: 2.2rem;
+        font-weight: 800;
+        background: linear-gradient(45deg, #8b6141, #d4b896);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0;
+        letter-spacing: 3px;
+        filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+      }
+
+      body.dark .class-name {
+        background: linear-gradient(45deg, #d4b896, #f5e6d3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      @media (max-width: 768px) {
+        .welcome-title {
+          font-size: 2.5rem;
+          letter-spacing: 2px;
+        }
+
+        .welcome-subtitle {
+          font-size: 1.8rem;
+          letter-spacing: 3px;
+        }
+
+        .click-indicator {
+          font-size: 1rem;
+          bottom: 30px;
+        }
+
+        .header-title {
+          top: 10px;
+        }
+
+        .celebration-title {
+          font-size: 1.6rem;
+          letter-spacing: 1px;
+        }
+
+        .footer-title {
+          bottom: 80px;
+        }
+
+        .class-name {
+          font-size: 1.3rem;
+          letter-spacing: 2px;
+        }
+
+        .stack-container {
+          height: 500px;
+          max-width: 400px;
+          margin-top: 80px;
+          margin-bottom: 80px;
+        }
+
+        .profile-card {
+          width: 280px;
+          padding: 2rem;
+        }
+
+        .profile-name {
+          font-size: 1.5rem;
+        }
+
+        .profile-role {
+          font-size: 1rem;
+        }
+
+        .profile-description {
+          font-size: 0.9rem;
+        }
+
+        .controls {
+          bottom: 20px;
+        }
+
+        .control-btn {
+          width: 50px;
+          height: 50px;
+          font-size: 1.2rem;
+        }
+
+        .modal-content {
+          padding: 2rem 1.5rem;
+          width: 95%;
+        }
+
+        .modal-name {
+          font-size: 1.8rem;
+        }
+
+        .modal-role {
+          font-size: 1.2rem;
+        }
+
+        .modal-info {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="welcome-slide" id="welcomeSlide">
+      <div class="decorative-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+      </div>
+      <div class="welcome-content">
+        <h1 class="welcome-title">Chúc Mừng Ngày 20/10</h1>
+        <h2 class="welcome-subtitle">K31 Tin Mất Gốc</h2>
+      </div>
+      <div class="click-indicator">
+        <i class="fas fa-hand-pointer"></i>
+      </div>
+    </div>
+
+    <div class="profile-page" id="profilePage">
+      <div class="header-title">
+        <h1 class="celebration-title">Chúc Mừng Ngày 20/10</h1>
+      </div>
+
+      <div class="stack-container">
+        <div class="carousel-3d" id="carousel"></div>
+      </div>
+
+      <div class="controls">
+        <button
+          class="control-btn"
+          onclick="rotateLeft()"
+          aria-label="Previous"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button
+          class="control-btn"
+          id="autoRotateBtn"
+          onclick="toggleAutoRotate()"
+          aria-label="Auto Rotate"
+        >
+          <i class="fas fa-play"></i>
+        </button>
+        <button class="control-btn" onclick="rotateRight()" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-image">
+          <img id="modalImage" src="" alt="Profile" />
+        </div>
+        <h2 id="modalName" class="modal-name"></h2>
+        <div id="modalRole" class="modal-role"></div>
+        <p id="modalInfo" class="modal-info"></p>
+      </div>
+    </div>
+
+    <audio id="backgroundMusic" loop preload="auto">
+      <source src="images/music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      if (
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+      ) {
+        document.documentElement.classList.add("dark");
+      }
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", (event) => {
+          if (event.matches) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        });
+
+      const welcomeSlide = document.getElementById("welcomeSlide");
+      const profilePage = document.getElementById("profilePage");
+
+      welcomeSlide.addEventListener("click", () => {
+        welcomeSlide.classList.add("hidden");
+        setTimeout(() => {
+          profilePage.classList.add("visible");
+          createCards();
+        }, 400);
+      });
+
+      const profileData = {
+        teacher: {
+          name: "Đỗ Thị Lan Anh",
+          role: "Giáo viên",
+          image: "images/Teacher.png",
+          info: `<p>🏃‍♀️ Cô <strong>Đỗ Thị Lan Anh</strong> là giáo viên <strong class="highlight">Thể dục tận tâm</strong>, luôn mang đến cho học sinh những giờ học năng động, vui tươi và đầy cảm hứng.</p>
+
+          <p>💪 Với tinh thần <strong>nhiệt huyết</strong> và hơn <strong>10 năm gắn bó với nghề</strong>, cô không chỉ giúp học sinh rèn luyện sức khỏe mà còn bồi dưỡng:</p>
+          <p style="padding-left: 1.5rem;">✨ <strong>Tinh thần thể thao</strong><br>
+          ✨ <strong>Ý chí vượt khó</strong><br>
+          ✨ <strong>Tinh thần đồng đội</strong></p>
+
+          <p>👩‍🏫 Cô còn là một <strong class="highlight">giáo viên chủ nhiệm tâm huyết</strong> với lớp, luôn cố gắng xây dựng tập thể <strong>K31 Tin</strong> đoàn kết, chăm ngoan và gặt hái nhiều thành tích tốt.</p>
+
+          <p>🎉 Ad chúc cô <strong>8386</strong> luôn có sức khoẻ để bán được nhiều đất khao cả lớp đi ăn! 🍀🍀</p>`,
+        },
+        student1: {
+          name: "Lê Phương Thảo",
+          role: "Thủ Quỹ",
+          image: "images/Thao.png",
+          info: `<p>🌟 <strong>Lê Phương Thảo</strong> là học sinh <strong>năng động</strong> và <strong>sáng tạo</strong>, tích cực tham gia các hoạt động của lớp.</p>
+
+          <p>😊 Với tính cách <strong class="highlight">vui vẻ và thân thiện</strong>, Thảo mang năng lượng tích cực đến mọi người xung quanh.</p>
+
+          <p>🧶 Thảo cũng là một trong 2 <strong>trùm "móc" len</strong> của lớp!</p>`,
+        },
+        student2: {
+          name: "Nguyễn Bảo Trâm",
+          role: "Thư Ký",
+          image: "images/Tram.png",
+          info: `<p>📚 <strong>Nguyễn Bảo Trâm</strong> là học sinh <strong class="highlight">chăm chỉ và thông minh</strong> với thành tích học tập xuất sắc.</p>
+
+          <p>💯 Bạn có <strong>tính kiên trì cao</strong> và là <strong>tấm gương</strong> cho các bạn trong lớp.</p>
+
+          <p>🧶 Bạn còn là một trong 2 <strong>trùm "móc" len</strong> của lớp!</p>`,
+        },
+        student3: {
+          name: "Nguyễn Trần Kim Ngân",
+          role: "Học Sinh",
+          image: "images/Ngan.png",
+          info: `<p>💝 <strong>Nguyễn Trần Kim Ngân</strong> là người <strong class="highlight">tốt bụng</strong> và luôn sẵn sàng <strong>giúp đỡ người khác</strong> gặp khó khăn trong học tập.</p>
+
+          <p>🌸 Tính cách <strong>ấm áp và hiểu biết</strong>, luôn <strong>chăm chỉ</strong> tạo nên môi trường học tập thân thiện cho mọi người.</p>
+
+          <p>✨ Để lại nhiều ấn tượng tốt với lớp!</p>`,
+        },
+      };
+
+      const profiles = [
+        { id: "teacher", ...profileData.teacher },
+        { id: "student1", ...profileData.student1 },
+        { id: "student2", ...profileData.student2 },
+        { id: "student3", ...profileData.student3 },
+      ];
+
+      let currentRotation = 0;
+      const totalCards = profiles.length;
+      const angleStep = 360 / totalCards;
+      const radius = 300;
+      let autoRotateInterval = null;
+      let isAutoRotating = false;
+      let clickedProfiles = new Set();
+      let backgroundMusic;
+
+      function createCards() {
+        const carousel = document.getElementById("carousel");
+        carousel.innerHTML = "";
+
+        profiles.forEach((profile, index) => {
+          const card = document.createElement("div");
+          card.className = "profile-card";
+          card.setAttribute("data-profile-id", profile.id);
+          card.innerHTML = `
+            <div class="profile-image">
+              <img src="${profile.image}" alt="${profile.name}" />
+            </div>
+            <h3 class="profile-name">${profile.name}</h3>
+            <div class="profile-role">${profile.role}</div>
+            <p class="profile-description">${profile.info.substring(
+              0,
+              50
+            )}...</p>
+          `;
+
+          card.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openModal(profile.id);
+          });
+
+          carousel.appendChild(card);
+        });
+
+        updateCarousel();
+        startAutoRotate();
+      }
+
+      function updateCarousel() {
+        const carousel = document.getElementById("carousel");
+        const cards = carousel.querySelectorAll(".profile-card");
+
+        cards.forEach((card, index) => {
+          const angle = angleStep * index + currentRotation;
+          const angleRad = (angle * Math.PI) / 180;
+
+          const x = Math.sin(angleRad) * radius;
+          const z = Math.cos(angleRad) * radius;
+
+          const normalizedZ = (z + radius) / (radius * 2);
+          const opacity = 0.4 + normalizedZ * 0.6;
+          const scale = 0.7 + normalizedZ * 0.3;
+          const blur = (1 - normalizedZ) * 3;
+
+          const rotateY = -angle;
+          const zIndex = Math.round(normalizedZ * 100);
+
+          card.style.transform = `
+            translate(-50%, -50%)
+            translateX(${x}px)
+            translateZ(${z}px)
+            rotateY(${rotateY}deg)
+            scale(${scale})
+          `;
+          card.style.opacity = opacity;
+          card.style.filter = `blur(${blur}px)`;
+          card.style.zIndex = zIndex;
+        });
+      }
+
+      function rotateLeft() {
+        currentRotation -= angleStep;
+        updateCarousel();
+      }
+
+      function rotateRight() {
+        currentRotation += angleStep;
+        updateCarousel();
+      }
+
+      function startAutoRotate() {
+        if (!isAutoRotating) {
+          isAutoRotating = true;
+          autoRotateInterval = setInterval(() => {
+            currentRotation += 3.0;
+            updateCarousel();
+          }, 30);
+          const btn = document.getElementById("autoRotateBtn");
+          if (btn) {
+            btn.innerHTML = '<i class="fas fa-pause"></i>';
+          }
+        }
+      }
+
+      function stopAutoRotate() {
+        if (isAutoRotating) {
+          isAutoRotating = false;
+          clearInterval(autoRotateInterval);
+          const btn = document.getElementById("autoRotateBtn");
+          if (btn) {
+            btn.innerHTML = '<i class="fas fa-play"></i>';
+          }
+        }
+      }
+
+      function toggleAutoRotate() {
+        if (isAutoRotating) {
+          stopAutoRotate();
+        } else {
+          startAutoRotate();
+        }
+      }
+
+      function openModal(profileId) {
+        const profile = profileData[profileId];
+        if (!profile) return;
+
+        clickedProfiles.add(profileId);
+
+        const card = document.querySelector(`[data-profile-id="${profileId}"]`);
+        if (card) {
+          card.classList.add("clicked");
+        }
+
+        const modal = document.getElementById("profileModal");
+        const modalContent = modal.querySelector(".modal-content");
+
+        // Reset animations by removing and re-adding the content
+        modalContent.style.animation = "none";
+        void modalContent.offsetWidth; // Trigger reflow
+        modalContent.style.animation = "";
+
+        document.getElementById("modalImage").src = profile.image;
+        document.getElementById("modalName").textContent = profile.name;
+        document.getElementById("modalRole").textContent = profile.role;
+        document.getElementById("modalInfo").innerHTML = profile.info;
+
+        // Reset child animations
+        const animatedElements = [
+          modal.querySelector(".modal-image"),
+          modal.querySelector(".modal-name"),
+          modal.querySelector(".modal-role"),
+          modal.querySelector(".modal-info"),
+        ];
+
+        animatedElements.forEach((el) => {
+          if (el) {
+            el.style.animation = "none";
+            void el.offsetWidth; // Trigger reflow
+            el.style.animation = "";
+          }
+        });
+
+        modal.classList.add("show");
+
+        if (clickedProfiles.size === 4) {
+          setTimeout(() => {
+            window.location.href = "https://nmt-2k10.github.io/thiep/";
+          }, 2000);
+        }
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("profileModal");
+        modal.classList.remove("show");
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          rotateLeft();
+        } else if (e.key === "ArrowRight") {
+          rotateRight();
+        }
+      });
+
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+
+      document.addEventListener("touchend", (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      });
+
+      function handleSwipe() {
+        const swipeThreshold = 50;
+        if (touchEndX < touchStartX - swipeThreshold) {
+          rotateRight();
+        }
+        if (touchEndX > touchStartX + swipeThreshold) {
+          rotateLeft();
+        }
+      }
+
+      backgroundMusic = document.getElementById("backgroundMusic");
+
+      backgroundMusic.volume = 0.7;
+
+      function forcePlayMusic() {
+        backgroundMusic
+          .play()
+          .then(() => {
+            console.log("Music started playing");
+          })
+          .catch((err) => {
+            console.warn("Direct autoplay failed, trying fallback:", err);
+            backgroundMusic.muted = true;
+            backgroundMusic
+              .play()
+              .then(() => {
+                console.log("Playing muted, will unmute shortly...");
+                setTimeout(() => {
+                  backgroundMusic.muted = false;
+                  console.log("Music unmuted");
+                }, 100);
+              })
+              .catch((e) => {
+                console.warn("Muted autoplay failed:", e);
+              });
+          });
+      }
+
+      forcePlayMusic();
+
+      const playOnInteraction = () => {
+        if (backgroundMusic.paused) {
+          backgroundMusic.muted = false;
+          backgroundMusic
+            .play()
+            .catch((err) => console.warn("Play on interaction failed:", err));
+        }
+      };
+
+      document.addEventListener("click", playOnInteraction, { once: true });
+      document.addEventListener("touchstart", playOnInteraction, {
+        once: true,
+      });
+      document.addEventListener("keydown", playOnInteraction, { once: true });
+
+      window.addEventListener("load", function () {
+        setTimeout(forcePlayMusic, 100);
+        setTimeout(forcePlayMusic, 500);
+        setTimeout(forcePlayMusic, 1000);
+      });
+
+      window.addEventListener("click", function (event) {
+        const modal = document.getElementById("profileModal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+    </script>
+  </body>
+</html>
